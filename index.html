@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="theme-color"
+    content="#c94f79"
+  >
+
+  <title>Para Akeny ♡</title>
+
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/animations.css">
+
+  <script defer src="js/pages.js"></script>
+  <script defer src="js/audio-sync.js"></script>
+  <script defer src="js/interactions.js"></script>
+  <script defer src="js/script.js"></script>
+</head>
+
+<body>
+
+  <div
+    id="ambientHearts"
+    aria-hidden="true"
+  ></div>
+
+  <div
+    id="celebrationLayer"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Pantalla inicial -->
+
+  <section
+    id="intro"
+    class="intro"
+  >
+
+    <article class="intro-card">
+
+      <img
+        src="assets/portada/portada.png"
+        alt="Portada musical dedicada a Akeny"
+        class="intro-cover"
+      >
+
+      <p class="eyebrow">
+        Un pequeño libro digital
+      </p>
+
+      <h1>
+        Para Akeny ♡
+      </h1>
+
+      <p class="intro-subtitle">
+        Marcelo & Akeny · 08.12.2025
+      </p>
+
+      <button
+        id="openBookBtn"
+        class="primary-button"
+        type="button"
+      >
+        Abrir nuestro libro
+      </button>
+
+      <a
+        class="secondary-button"
+        href="https://music.apple.com/pe/song/congratulations-feat-bilal/1137966091"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Escuchar en Apple Music
+      </a>
+
+    </article>
+
+  </section>
+
+  <!-- Audio -->
+
+  <audio
+    id="backgroundMusic"
+    preload="metadata"
+  >
+
+    <source
+      src="assets/audio/congratulations.mp3"
+      type="audio/mpeg"
+    >
+
+    Tu navegador no puede reproducir este audio.
+
+  </audio>
+
+  <!-- Libro -->
+
+  <main
+    id="bookApp"
+    class="hidden"
+  >
+
+    <header class="topbar">
+
+      <div>
+
+        <p class="topbar-label">
+          Nuestro libro
+        </p>
+
+        <h2>
+          Marcelo ♡ Akeny
+        </h2>
+
+      </div>
+
+      <div class="player">
+
+        <button
+          id="musicBtn"
+          class="icon-button"
+          type="button"
+          aria-label="Pausar o reproducir"
+        >
+          ▶
+        </button>
+
+        <div class="player-info">
+
+          <strong>
+            Congratulations
+          </strong>
+
+          <span id="songTime">
+            0:00 / 0:00
+          </span>
+
+          <input
+            id="songProgress"
+            class="song-progress"
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            aria-label="Progreso de la canción"
+          >
+
+        </div>
+
+      </div>
+
+    </header>
+
+    <section class="book-stage">
+
+      <div class="book-shell">
+
+        <div
+          id="book"
+          class="book"
+        >
+
+          <!-- Página 1 -->
+
+          <article
+            class="page page-cover active"
+            data-page="1"
+          >
+
+            <div class="cover-layout">
+
+              <img
+                src="assets/portada/portada.png"
+                alt="Portada del libro"
+                class="main-cover"
+              >
+
+              <div class="cover-note paper-card">
+
+                <p class="handwritten">
+                  Nuestra historia
+                </p>
+
+                <h2>
+                  No es mentir por convivir
+                </h2>
+
+                <p id="loveCounter"></p>
+
+                <button
+                  class="page-action"
+                  type="button"
+                  data-go-next
+                >
+                  Comenzar ♡
+                </button>
+
+              </div>
+
+            </div>
+
+          </article>
+
+          <!-- Página 2 -->
+
+          <article
+            class="page page-blue"
+            data-page="2"
+          >
+
+            <div class="page-heading">
+
+              <span class="page-number">
+                01
+              </span>
+
+              <div>
+
+                <p class="lyric-note">
+                  Aquí comenzó algo bonito
+                </p>
+
+                <h2>
+                  El inicio de nosotros
+                </h2>
+
+              </div>
+
+            </div>
+
+            <div class="two-column">
+
+              <div class="pattern-panel pattern-blue">
+
+                <span class="doodle">
+                  TPhone · Entel
+                </span>
+
+              </div>
+
+              <div class="interactive-card blue-card">
+
+                <figure class="photo-frame landscape">
+
+                  <img
+                    src="assets/fotos/foto-02.png"
+                    alt="Marcelo y Akeny en el trabajo"
+                  >
+
+                </figure>
+
+                <button
+                  id="workRevealBtn"
+                  class="pull-tab"
+                  type="button"
+                >
+                  Jala la pestaña ↑
+                </button>
+
+                <div
+                  id="workMessage"
+                  class="reveal-panel hidden"
+                >
+
+                  <p>
+                    Nos conocimos trabajando juntos en TPhone–Entel.
+                    La primera vez que te vi pensé que eras hermosa.
+                  </p>
+
+                  <p>
+                    También me daba ternura que te quedaras tiesa
+                    cuando te saludaba con un beso en el cachete.
+                  </p>
+
+                  <strong>
+                    Ahí empezó todo ♡
+                  </strong>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </article>
+
+          <!-- Página 3 -->
+
+          <article
+            class="page page-pink"
+            data-page="3"
+          >
+
+            <div class="page-heading">
+
+              <span class="page-number">
+                02
+              </span>
+
+              <div>
+
+                <p class="lyric-note">
+                  Entre risas y casualidades
+                </p>
+
+                <h2>
+                  Nuestras primeras salidas
+                </h2>
+
+              </div>
+
+            </div>
+
+            <div class="memory-grid">
+
+              <figure class="photo-frame portrait">
+
+                <img
+                  src="assets/fotos/foto-03.png"
+                  alt="Primera salida"
+                >
+
+              </figure>
+
+              <figure class="photo-frame portrait">
+
+                <img
+                  src="assets/fotos/foto-04.png"
+                  alt="Salida juntos"
+                >
+
+              </figure>
+
+              <figure class="photo-frame portrait">
+
+                <img
+                  src="assets/fotos/foto-05.png"
+                  alt="Paseo juntos"
+                >
+
+              </figure>
+
+              <figure class="photo-frame portrait">
+
+                <img
+                  src="assets/fotos/foto-06.png"
+                  alt="Recuerdo juntos"
+                >
+
+              </figure>
+
+            </div>
+
+            <div
+              class="heart-stack"
+              aria-label="Recuerdos interactivos"
+            >
+
+              <button
+                class="memory-heart heart-1"
+                type="button"
+                data-message="Compramos tus artículos de belleza y luego fuimos a comer porque nos dio hambre."
+              >
+                ♡
+              </button>
+
+              <button
+                class="memory-heart heart-2"
+                type="button"
+                data-message="En Papa John’s hablamos y hablamos durante mucho tiempo."
+              >
+                ♡
+              </button>
+
+              <button
+                class="memory-heart heart-3"
+                type="button"
+                data-message="Había una pareja besándose frente a mí y otra frente a ti."
+              >
+                ♡
+              </button>
+
+              <button
+                class="memory-heart heart-4"
+                type="button"
+                data-message="El conductor del Uber dijo que terminaríamos juntos. Al final tuvo razón."
+              >
+                ♡
+              </button>
+
+            </div>
+
+            <p
+              id="heartStackMessage"
+              class="message-box dark-text"
+            >
+              Toca los corazones para descubrir el recuerdo.
+            </p>
+
+          </article>
+
+          <!-- Página 4 -->
+
+          <article
+            class="page page-envelope"
+            data-page="4"
+          >
+
+            <div class="page-heading">
+
+              <span class="page-number">
+                03
+              </span>
+
+              <div>
+
+                <p class="lyric-note">
+                  Un “sí” que cambió todo
+                </p>
+
+                <h2>
+                  Cuando empezamos a elegirnos
+                </h2>
+
+              </div>
+
+            </div>
+
+            <div class="envelope-scene">
+
+              <div
+                id="envelope"
+                class="envelope"
+              >
+
+                <div class="envelope-back"></div>
+
+                <div class="envelope-letter">
+
+                  <p>
+                    Después de ver películas en mi casa, estaba muy nervioso.
+                    Tú misma me dabas ánimos para decir lo que sentía.
+                  </p>
+
+                  <button
+                    id="answerBtn"
+                    class="small-button"
+                    type="button"
+                  >
+                    Ver tu respuesta
+                  </button>
+
+                  <strong
+                    id="answerText"
+                    class="answer hidden"
+                  >
+                    Dijiste que sí ♡
+                  </strong>
+
+                </div>
+
+                <div class="envelope-front"></div>
+
+                <div class="envelope-flap"></div>
+
+              </div>
+
+              <button
+                id="openEnvelopeBtn"
+                class="page-action"
+                type="button"
+              >
+                Abrir el sobre
+              </button>
+
+            </div>
+
+          </article>
+
+          <!-- Página 5 -->
+
+          <article
+            class="page page-proposal"
+            data-page="5"
+          >
+
+            <div class="page-heading">
+
+              <span class="page-number">
+                04
+              </span>
+
+              <div>
+
+                <p class="lyric-note">
+                  El día que te pedí ser mi novia
+                </p>
+
+                <h2>
+                  08 · 12 · 2025
+                </h2>
+
+              </div>
+
+            </div>
+
+            <div class="proposal-layout">
+
+              <div class="proposal-items">
+
+                <button
+                  class="proposal-item"
+                  type="button"
+                  data-caption="Un ramo de flores"
+                >
+                  💐
+                </button>
+
+                <button
+                  class="proposal-item"
+                  type="button"
+                  data-caption="Un Snoopy"
+                >
+                  🐶
+                </button>
+
+                <button
+                  class="proposal-item"
+                  type="button"
+                  data-caption="Dos anillos escondidos"
+                >
+                  💍
+                </button>
+
+                <p id="proposalCaption">
+                  Toca cada recuerdo.
+                </p>
+
+              </div>
+
+              <div class="paper-card dark-text">
+
+                <p>
+                  Fui con mi terno, un ramo de flores, un Snoopy
+                  y dos anillos guardados en el bolsillo.
+                </p>
+
+                <p>
+                  Como sabía que no te gustaban las cosas públicas,
+                  fuimos a mi casa. Allí me arrodillé y te pedí que fueras mi novia.
+                </p>
+
+                <button
+                  id="ringBoxBtn"
+                  class="page-action"
+                  type="button"
+                >
+                  Abrir la caja
+                </button>
+
+                <div
+                  id="ringBox"
+                  class="ring-box hidden"
+                >
+
+                  <span>
+                    💍
+                  </span>
+
+                  <strong>
+                    Marcelo & Akeny
+                  </strong>
+
+                  <small>
+                    Desde el 08.12.2025
+                  </small>
+
+                </div>
+
+              </div>
+
+            </div>
+
+          </article>
+
+          <!-- Página 6 -->
+
+          <article
+            class="page page-night"
+            data-page="6"
+          >
+
+            <div class="night-copy">
+
+              <p class="lyric-note light-text">
+                Cuando el día se pone difícil…
+              </p>
+
+              <h2>
+                Quiero seguir a tu lado
+              </h2>
+
+              <button
+                id="moonBtn"
+                class="moon-button"
+                type="button"
+                aria-label="Tocar la luna"
+              >
+
+                <span class="moon">
+                  ☾
+                </span>
+
+              </button>
+
+              <div
+                id="nightMessage"
+                class="night-message hidden"
+              >
+
+                <p>
+                  Amo verte feliz, pero también quiero estar contigo
+                  cuando te sientas vulnerable y necesites apoyo.
+                </p>
+
+                <strong>
+                  Siempre quiero que seamos un equipo.
+                </strong>
+
+              </div>
+
+            </div>
+
+          </article>
+
+          <!-- Página 7 corregida -->
+
+          <article
+            class="page page-spiral"
+            data-page="7"
+          >
+
+            <div class="page-heading fun-heading">
+
+              <span class="page-number">
+                06
+              </span>
+
+              <div class="fun-title-box">
+
+                <p class="fun-subtitle">
+                  Contigo también puedo ser un niño
+                </p>
+
+                <h2>
+                  Nuestro lado divertido
+                </h2>
+
+              </div>
+
+            </div>
+
+            <button
+              id="spinBtn"
+              class="spiral-disc"
+              type="button"
+              aria-label="Girar y descubrir nuestros recuerdos divertidos"
+            >
+
+              <span>
+                Girar
+              </span>
+
+            </button>
+
+            <div
+              id="funMemory"
+              class="fun-panel hidden"
+            >
+
+              <div class="two-photo-grid">
+
+                <figure class="photo-frame contain-frame">
+
+                  <img
+                    src="assets/fotos/foto-07.png"
+                    alt="Momento divertido de Marcelo y Akeny"
+                  >
+
+                </figure>
+
+                <figure class="photo-frame contain-frame">
+
+                  <img
+                    src="assets/fotos/foto-08.png"
+                    alt="Momento divertido de Marcelo y Akeny"
+                  >
+
+                </figure>
+
+              </div>
+
+              <div class="fun-memory-text">
+
+                <p>
+                  “La politzia”, nuestras competencias en Plato,
+                  las pupiletras y aquellas partidas de Jenga
+                  donde no podíamos dejar de reír.
+                </p>
+
+              </div>
+
+            </div>
+
+          </article>
+
+          <!-- Página 8 -->
+
+          <article
+            class="page page-eyes"
+            data-page="8"
+          >
+
+            <div class="page-heading">
+
+              <span class="page-number">
+                07
+              </span>
+
+              <div>
+
+                <p class="lyric-note">
+                  Mírate como yo te veo
+                </p>
+
+                <h2>
+                  A través de mis ojos
+                </h2>
+
+              </div>
+
+            </div>
+
+            <div class="eye-layout">
+
+              <div class="eye-illustration">
+
+                <div class="eye-shape">
+
+                  <div class="eye-pupil">
+
+                    <img
+                      id="eyePortrait"
+                      src="assets/fotos/foto-12.png"
+                      alt="Fotografía de Akeny"
+                    >
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div class="paper-card dark-text">
+
+                <p
+                  id="eyeMessage"
+                  class="portrait-message"
+                >
+                  Hermosa y única.
+                </p>
+
+                <input
+                  id="eyeSlider"
+                  type="range"
+                  min="0"
+                  max="5"
+                  value="0"
+                >
+
+                <small>
+                  Desliza para cambiar la fotografía.
+                </small>
+
+              </div>
+
+            </div>
+
+          </article>
+
+          <!-- Página 9 -->
+
+          <article
+            class="page page-flowers"
+            data-page="9"
+          >
+
+            <div class="page-heading">
+
+              <span class="page-number">
+                08
+              </span>
+
+              <div>
+
+                <p class="lyric-note">
+                  Cada pétalo guarda algo que amo
+                </p>
+
+                <h2>
+                  Todo lo que amo de ti
+                </h2>
+
+              </div>
+
+            </div>
+
+            <div class="flower-garden">
+
+              <button
+                class="flower flower-pink"
+                type="button"
+                data-quality="Amo tu locura."
+              >
+                <span>✿</span>
+              </button>
+
+              <button
+                class="flower flower-orange"
+                type="button"
+                data-quality="Amo tu manera de apoyarme."
+              >
+                <span>✿</span>
+              </button>
+
+              <button
+                class="flower flower-red"
+                type="button"
+                data-quality="Amo tu forma de amar."
+              >
+                <span>✿</span>
+              </button>
+
+              <button
+                class="flower flower-pink"
+                type="button"
+                data-quality="Amo tu ternura y tu fuerza."
+              >
+                <span>✿</span>
+              </button>
+
+              <button
+                class="flower flower-orange"
+                type="button"
+                data-quality="Amo poder conocer también tu lado vulnerable."
+              >
+                <span>✿</span>
+              </button>
+
+            </div>
+
+            <p
+              id="flowerMessage"
+              class="message-box dark-text"
+            >
+              Toca una flor.
+            </p>
+
+          </article>
+
+          <!-- Página 10 -->
+
+          <article
+            class="page page-memories"
+            data-page="10"
+          >
+
+            <div class="page-heading light-heading">
+
+              <span class="page-number">
+                09
+              </span>
+
+              <div>
+
+                <p class="lyric-note light-text">
+                  Los días comunes se vuelven especiales
+                </p>
+
+                <h2>
+                  Nuestros momentos
+                </h2>
+
+              </div>
+
+            </div>
+
+            <button
+              id="explosionBtn"
+              class="comic-burst"
+              type="button"
+            >
+              <span>
+                Descubrir
+              </span>
+            </button>
+
+            <div
+              id="memoriesPanel"
+              class="memories-panel hidden"
+            >
+
+              <div class="romantic-grid">
+
+                <figure class="photo-frame portrait">
+
+                  <img
+                    src="assets/fotos/foto-09.png"
+                    alt="Momento romántico"
+                  >
+
+                </figure>
+
+                <figure class="photo-frame portrait">
+
+                  <img
+                    src="assets/fotos/foto-10.png"
+                    alt="Momento romántico juntos"
+                  >
+
+                </figure>
+
+                <figure class="photo-frame contain-frame featured">
+
+                  <img
+                    src="assets/fotos/foto-11.png"
+                    alt="Fotografía favorita"
+                  >
+
+                </figure>
+
+              </div>
+
+              <div class="memory-list dark-text">
+
+                <p>
+                  🌅 El atardecer en Miraflores.
+                </p>
+
+                <p>
+                  💝 Nuestro primer San Valentín.
+                </p>
+
+                <p>
+                  🎬 La película de Michael Jackson.
+                </p>
+
+                <p>
+                  🍿 Palomitas, gaseosa y hot dog.
+                </p>
+
+              </div>
+
+            </div>
+
+          </article>
+
+          <!-- Página 11 -->
+
+          <article
+            class="page page-future"
+            data-page="11"
+          >
+
+            <div class="page-heading">
+
+              <span class="page-number">
+                10
+              </span>
+
+              <div>
+
+                <p class="lyric-note">
+                  Dos caminos que quieren avanzar juntos
+                </p>
+
+                <h2>
+                  Nuestro futuro
+                </h2>
+
+              </div>
+
+            </div>
+
+            <div class="couple-scene">
+
+              <div
+                id="personOne"
+                class="person person-blue"
+              >
+                Marcelo
+              </div>
+
+              <div
+                id="personTwo"
+                class="person person-pink"
+              >
+                Akeny
+              </div>
+
+            </div>
+
+            <input
+              id="futureSlider"
+              class="future-slider"
+              type="range"
+              min="0"
+              max="100"
+              value="0"
+            >
+
+            <p class="slider-hint">
+              Desliza para acercarnos.
+            </p>
+
+            <div
+              id="futureMessage"
+              class="future-message hidden dark-text"
+            >
+
+              <p>
+                🏡 Nuestro hogar
+              </p>
+
+              <p>
+                👨‍👩‍👧 Nuestra familia
+              </p>
+
+              <p>
+                👶 Nuestra hija Adeline
+              </p>
+
+              <strong>
+                Quiero construir ese futuro contigo.
+              </strong>
+
+            </div>
+
+          </article>
+
+          <!-- Página 12 -->
+
+          <article
+            class="page page-final"
+            data-page="12"
+          >
+
+            <div class="page-heading">
+
+              <span class="page-number">
+                11
+              </span>
+
+              <div>
+
+                <p class="lyric-note">
+                  Una carta desde mi corazón
+                </p>
+
+                <h2>
+                  Para el amor de mi vida
+                </h2>
+
+              </div>
+
+            </div>
+
+            <figure class="photo-frame contain-frame final-photo">
+
+              <img
+                src="assets/fotos/foto-18.png"
+                alt="Collage final de Marcelo y Akeny"
+              >
+
+            </figure>
+
+            <button
+              id="openLetterBtn"
+              class="page-action"
+              type="button"
+            >
+              Abrir mi carta para ti
+            </button>
+
+            <div
+              id="finalLetter"
+              class="final-letter hidden dark-text"
+            >
+
+              <p>
+                Mi amore precioso, hermoso de mi vida y de mi corazón:
+              </p>
+
+              <p>
+                Sabes cuánto te amo con todo mi ser y lo importante que eres para mí.
+                Para mí eres esa estrella de los deseos que tardó mucho en llegar,
+                pero que finalmente iluminó mi vasto cielo oscuro.
+              </p>
+
+              <p>
+                Eres la persona que está conmigo en las buenas y en las malas,
+                así como yo siempre estaré para ti. Somos un equipo que aprende,
+                mejora y crece día tras día.
+              </p>
+
+              <p>
+                Quiero construir contigo nuestro hogar, nuestra familia
+                y todos los recuerdos que todavía nos faltan vivir.
+              </p>
+
+              <p>
+                No es mentir por convivir:
+                estoy completamente loco de amor por ti.
+              </p>
+
+              <strong>
+                Con todo mi amor, Marcelo ♡
+              </strong>
+
+            </div>
+
+            <button
+              id="yesBtn"
+              class="yes-button"
+              type="button"
+            >
+              Sí, siempre ♡
+            </button>
+
+            <p
+              id="finalMessage"
+              class="final-message hidden"
+            >
+              Nuestra historia apenas está comenzando ♡
+            </p>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <nav
+      class="navigation"
+      aria-label="Navegación del libro"
+    >
+
+      <button
+        id="prevBtn"
+        type="button"
+      >
+        ← Anterior
+      </button>
+
+      <span id="pageIndicator">
+        Página 1 de 12
+      </span>
+
+      <button
+        id="nextBtn"
+        type="button"
+      >
+        Siguiente →
+      </button>
+
+    </nav>
+
+  </main>
+
+</body>
+</html>

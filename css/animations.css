@@ -1,0 +1,294 @@
+@keyframes pageIn {
+  from {
+    opacity: 0;
+
+    transform:
+      rotateY(-8deg)
+      translateX(24px)
+      scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      rotateY(0)
+      translateX(0)
+      scale(1);
+  }
+}
+
+@keyframes coverFloat {
+  0%,
+  100% {
+    transform:
+      translateY(0)
+      rotate(-0.5deg);
+  }
+
+  50% {
+    transform:
+      translateY(-9px)
+      rotate(0.5deg);
+  }
+}
+
+@keyframes spinDisc {
+  from {
+    transform:
+      rotate(0deg);
+  }
+
+  to {
+    transform:
+      rotate(720deg);
+  }
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(24px)
+      scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+@keyframes ambientFloat {
+  0% {
+    opacity: 0;
+
+    transform:
+      translate3d(0, 0, 0)
+      rotate(0deg)
+      scale(0.7);
+  }
+
+  12% {
+    opacity: 0.45;
+  }
+
+  88% {
+    opacity: 0.35;
+  }
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translate3d(
+        var(--drift),
+        -115vh,
+        0
+      )
+      rotate(360deg)
+      scale(1.25);
+  }
+}
+
+@keyframes celebrateFloat {
+  0% {
+    opacity: 1;
+
+    transform:
+      translate3d(0, 0, 0)
+      rotate(0deg)
+      scale(0.75);
+  }
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translate3d(
+        var(--drift),
+        -120vh,
+        0
+      )
+      rotate(560deg)
+      scale(1.55);
+  }
+}
+
+@keyframes pulseHeart {
+  0%,
+  100% {
+    transform:
+      scale(1);
+  }
+
+  50% {
+    transform:
+      scale(1.16);
+  }
+}
+
+@keyframes moonGlow {
+  0%,
+  100% {
+    transform:
+      rotate(-5deg)
+      scale(1);
+  }
+
+  50% {
+    transform:
+      rotate(5deg)
+      scale(1.08);
+  }
+}
+
+@keyframes titleAppear {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(-14px)
+      scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+@keyframes memoryPanelAppear {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(28px)
+      scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+/* Animación de páginas */
+
+.page.active {
+  animation:
+    pageIn
+    0.55s
+    ease
+    both;
+}
+
+/* Portada */
+
+.main-cover {
+  animation:
+    coverFloat
+    4s
+    ease-in-out
+    infinite;
+}
+
+/* Disco de la página divertida */
+
+.spiral-disc.spinning {
+  animation:
+    spinDisc
+    1.25s
+    cubic-bezier(
+      0.2,
+      0.7,
+      0.2,
+      1
+    );
+}
+
+/* Título de la página divertida */
+
+.page-spiral.active .fun-title-box {
+  animation:
+    titleAppear
+    0.55s
+    ease
+    both;
+}
+
+/* Elementos revelados */
+
+.reveal-panel:not(.hidden),
+.answer:not(.hidden),
+.ring-box:not(.hidden),
+.night-message:not(.hidden),
+.fun-panel:not(.hidden),
+.memories-panel:not(.hidden),
+.future-message:not(.hidden),
+.final-letter:not(.hidden),
+.final-message:not(.hidden) {
+  animation:
+    revealUp
+    0.48s
+    ease
+    both;
+}
+
+/* Panel especial de recuerdos divertidos */
+
+.fun-panel:not(.hidden) {
+  animation:
+    memoryPanelAppear
+    0.55s
+    ease
+    both;
+}
+
+/* Corazones del fondo */
+
+.ambient-heart {
+  animation:
+    ambientFloat
+    linear
+    forwards;
+}
+
+/* Corazones de celebración */
+
+.celebration-heart {
+  animation:
+    celebrateFloat
+    linear
+    forwards;
+}
+
+/* Luna */
+
+.moon {
+  animation:
+    moonGlow
+    3.2s
+    ease-in-out
+    infinite;
+}
+
+/* Botón final */
+
+.yes-button {
+  animation:
+    pulseHeart
+    2s
+    ease-in-out
+    infinite;
+}
